@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>✨ 神秘来信 · 生日奇旅 ✨</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: "PingFang SC", "Microsoft YaHei", "SF Pro Text", "Helvetica Neue", sans-serif;
+  background: #0f0c1f;
+}
+
+/* 页面容器 */
+.page {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  transition: all 0.8s cubic-bezier(0.4, 0.1, 0.2, 1);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.96) translateY(20px);
+  z-index: 1;
+}
+.page.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translateY(0);
+  z-index: 20;
+}
+.page.exit {
+  transform: scale(0.94) translateY(-15px);
+  opacity: 0;
+}
+.page::-webkit-scrollbar { width: 4px; }
+.page::-webkit-scrollbar-thumb { background: #ffaa88; border-radius: 10px; }
+
+/* 卡片样式 */
+.card {
+  background: rgba(30, 25, 55, 0.85);
+  backdrop-filter: blur(24px);
+  border-radius: 56px;
+  padding: 40px 32px;
+  max-width: 580px;
+  width: 88%;
+  text-align: center;
+  border: 1px solid rgba(255, 220, 180, 0.6);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  animation: cardFloatIn 0.8s ease;
+  position: relative;
+  z-index: 30;
+}
+@keyframes cardFloatIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.glow-btn {
+  background: linear-gradient(95deg, #ffb07c, #ff8f60, #ff6ba9);
+  background-size: 200% 200%;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 22px;
+  animation: btnGlow 2s infinite;
+}
+@keyframes btnGlow {
+  0%,100% { box-shadow: 0 0 15px rgba(255,143,96,0.4); }
+  50% { box-shadow: 0 0 25px rgba(255,143,96,0.7); }
+}
+.glow-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.collect-btn {
+  background: linear-gradient(90deg, #ffaa77, #ffc488);
+  border: none;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-weight: bold;
+  color: #222;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.collect-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 页面0 */
+.page0 {
+  background: radial-gradient(ellipse at 30% 40%, #241f4a, #131029, #0c0a1f);
+}
+.mystic-intro h1 {
+  font-size: 2.4rem;
+  background: linear-gradient(135deg, #FFE6D0, #FFB88C, #ff6ba9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+}
+.mystic-intro p {
+  color: #d4c6f0;
+  font-size: 1.05rem;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* 页面1 */
+.page1 {
+  background: linear-gradient(145deg, #2a2555, #1e1a40, #14112e);
+}
+.quiz-card h2 {
+  color: #ffdfb0;
+  margin-bottom: 22px;
+}
+.question-text {
+  font-size: 1.15rem;
+  color: #fff0d0;
+  margin: 25px 0;
+  padding: 24px;
+  background: rgba(255,215,170,0.15);
+  border-radius: 30px;
+  line-height: 1.7;
+  border: 1px solid rgba(255,180,120,0.3);
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 25px 0;
+}
+.quiz-btn {
+  background: rgba(255,200,150,0.2);
+  border: 1px solid #ffb88c;
+  padding: 14px;
+  border-radius: 30px;
+  color: #ffefcf;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.quiz-btn:hover {
+  background: linear-gradient(90deg, #ffb07c, #ff8f60);
+  color: #fff;
+  transform: scale(1.02);
+}
+.hint-text {
+  font-size: 0.85rem;
+  color: #b9add9;
+  margin-top: 15px;
+}
+
+/* 页面2 */
+.page2 {
+  background: radial-gradient(circle at 70% 30%, #2f2763, #1a1438, #120e2c);
+}
+.star-collect h2 {
+  color: #ffeaac;
+  margin-bottom: 20px;
+}
+.star-grid {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 32px 0;
+  flex-wrap: wrap;
+}
+.star-item {
+  font-size: 3.2rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  filter: drop-shadow(0 0 8px rgba(255,215,0,0.6));
+  animation: starTwinkle 2s infinite alternate;
+}
+@keyframes starTwinkle {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+.star-item:hover {
+  transform: scale(1.25);
+}
+.star-item.collected {
+  opacity: 0.25;
+  filter: grayscale(1);
+  cursor: default;
+  transform: none;
+  animation: none;
+}
+.collect-count {
+  font-size: 1.25rem;
+  color: #ffdd99;
+  margin: 18px 0;
+}
+
+/* 页面3 */
+.page3 {
+  background: linear-gradient(125deg, #352e66, #251f4a, #1e1942);
+}
+.memory-puzzle p {
+  color: #efdfc3;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+.fragment-list {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 32px 0;
+}
+.fragment {
+  background: rgba(255,215,170,0.25);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  animation: gentleFloat 3.5s infinite ease-in-out;
+  border: 1px solid rgba(255,200,150,0.4);
+}
+@keyframes gentleFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* 页面4 */
+.page4 {
+  background: linear-gradient(145deg, #244257, #1b3445, #142b3a);
+}
+.bottle-card .wish-input-area {
+  margin: 32px 0;
+}
+.bottle-card input {
+  width: 85%;
+  padding: 16px;
+  border-radius: 50px;
+  border: none;
+  background: rgba(255,245,220,0.95);
+  text-align: center;
+  font-size: 1rem;
+  border: 1px solid rgba(255,180,120,0.4);
+}
+.wish-display {
+  margin: 24px;
+  padding: 20px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 30px;
+  color: #ffefcf;
+  font-style: italic;
+  line-height: 1.6;
+  min-height: 60px;
+}
+
+/* 页面5 - 优化骰子样式 */
+.page5 {
+  background: linear-gradient(135deg, #523366, #3d2552, #2a1a3a);
+}
+.wheel-card {
+  text-align: center;
+}
+.dice-container {
+  margin: 20px auto;
+  cursor: pointer;
+  display: inline-block;
+  perspective: 800px;
+}
+.dice {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+.dice-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff5e8, #ffe0c4);
+  border: 2px solid #ffaa77;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  font-weight: bold;
+  color: #ff6b4a;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  backface-visibility: visible;
+}
+/* 六个面的位置 */
+.dice-face-1 { transform: translateZ(70px); }
+.dice-face-2 { transform: rotateY(180deg) translateZ(70px); }
+.dice-face-3 { transform: rotateY(90deg) translateZ(70px); }
+.dice-face-4 { transform: rotateY(-90deg) translateZ(70px); }
+.dice-face-5 { transform: rotateX(90deg) translateZ(70px); }
+.dice-face-6 { transform: rotateX(-90deg) translateZ(70px); }
+
+/* 骰子悬浮动画 */
+.dice-container:hover .dice {
+  filter: drop-shadow(0 0 15px rgba(255,170,120,0.6));
+}
+.fortune-text {
+  font-size: 1.35rem;
+  color: #ffdd99;
+  margin: 22px 0;
+  min-height: 90px;
+  line-height: 1.6;
+  background: rgba(0,0,0,0.3);
+  border-radius: 40px;
+  padding: 18px;
+  backdrop-filter: blur(4px);
+}
+.roll-hint {
+  font-size: 0.9rem;
+  color: #ffccaa;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+/* 页面6 */
+.page6 {
+  background: linear-gradient(125deg, #667eea, #764ba2, #f093fb, #ff9aaa);
+  background-size: 400% 400%;
+  animation: gradientFlow 12s ease infinite;
+}
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.birthday-reveal h1 {
+  font-size: 2.4rem;
+  color: #fff2e0;
+  text-shadow: 0 0 25px #ff6b8b;
+  margin-bottom: 12px;
+}
+.name-final {
+  font-size: 2.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #FFE484, #FF9068, #ff6ba9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 12px 0;
+  filter: drop-shadow(0 0 12px rgba(255,143,96,0.5));
+}
+.gift-surprise {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+.gift-box {
+  width: 110px;
+  height: 110px;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.35s;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  animation: boxGlow 2.2s infinite;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+@keyframes boxGlow {
+  0%,100% { box-shadow: 0 10px 25px rgba(255,107,107,0.35); }
+  50% { box-shadow: 0 18px 40px rgba(255,107,107,0.7); }
+}
+.gift-box:hover {
+  transform: scale(1.08) translateY(-4px);
+}
+.gift-box .gift-emoji {
+  font-size: 2.8rem;
+}
+.gift-box .gift-text {
+  font-size: 0.75rem;
+  color: white;
+  margin-top: 6px;
+  font-weight: bold;
+}
+.magic-star {
+  font-size: 3.8rem;
+  cursor: pointer;
+  transition: all 0.35s;
+  filter: drop-shadow(0 0 15px gold);
+  animation: starSpin 3.5s infinite ease-in-out;
+}
+@keyframes starSpin {
+  0%,100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(20deg) scale(1.08); }
+}
+.magic-star:hover {
+  transform: scale(1.2);
+}
+.wish-crystal {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, #a8edea, #fed6e3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  cursor: pointer;
+  transition: all 0.35s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  animation: crystalPulse 2s infinite ease-in-out;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+@keyframes crystalPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.wish-crystal:hover {
+  transform: scale(1.15);
+}
+.surprise-message {
+  margin: 20px 0;
+  padding: 16px;
+  background: rgba(255,255,245,0.35);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  font-size: 1rem;
+  color: #222;
+  font-weight: 500;
+  transition: all 0.3s;
+  line-height: 1.5;
+}
+.bless-list {
+  background: rgba(255,255,245,0.45);
+  backdrop-filter: blur(12px);
+  border-radius: 36px;
+  padding: 22px;
+  margin-top: 20px;
+}
+.bless-list p {
+  margin: 10px;
+  color: #3d2645;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+/* 页面7-10 样式保持不变 */
+.page7 {
+  background: linear-gradient(180deg, #1a1638, #29244a, #3a2e5c);
+}
+.final-stars h2 {
+  font-size: 2.3rem;
+  background: linear-gradient(135deg, #ffdf80, #ff99cc, #a8e6ff);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 15px;
+}
+.final-stars p {
+  color: #e0d8ff;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.star-bless-box {
+  background: rgba(255,255,255,0.1);
+  border-radius: 30px;
+  padding: 25px;
+  margin: 25px 0;
+  border: 1px solid rgba(255,200,150,0.3);
+}
+.final-bless {
+  font-size: 1.15rem;
+  color: #ffddaa;
+  margin: 12px 0;
+  font-weight: 500;
+}
+.music-note {
+  font-size: 3rem;
+  margin: 20px 0;
+  animation: noteFloat 3s infinite ease-in-out;
+  filter: drop-shadow(0 0 12px #ffaa88);
+}
+@keyframes noteFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+}
+.restart-btn {
+  background: linear-gradient(90deg, #ff99cc, #a8e6ff);
+  color: #111;
+  font-weight: bold;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 50px;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.restart-btn:hover { transform: scale(1.06); }
+.next-new-btn {
+  background: linear-gradient(90deg, #ffaa77, #ffc488);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.page8 { background: linear-gradient(135deg, #3d2b59, #2a1f42, #1f1833); }
+.time-capsule h2 { color: #ffddaa; margin-bottom: 20px; }
+.capsule-box { background: rgba(255,255,255,0.1); border-radius: 24px; padding: 25px; margin: 20px 0; border: 1px dashed rgba(255,180,120,0.5); }
+.capsule-text { color: #f0e0c0; font-size: 1.05rem; line-height: 1.7; }
+.capsule-icon { font-size: 3.5rem; margin: 15px 0; animation: rotateSlow 8s linear infinite; }
+@keyframes rotateSlow { 100% { transform: rotate(360deg); } }
+.page9 { background: linear-gradient(135deg, #4a3770, #352852, #241a3a); }
+.album-card h2 { color: #ffdd99; margin-bottom: 20px; }
+.album-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 25px 0; }
+.album-item { width: 90px; height: 90px; background: rgba(255,200,150,0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; border: 1px solid rgba(255,180,120,0.4); transition: 0.3s; }
+.album-item:hover { transform: scale(1.1); background: rgba(255,180,120,0.3); }
+.page10 { background: linear-gradient(180deg, #ff9aaa, #f093fb, #764ba2); background-size: 300% 300%; animation: bgMove 10s ease infinite; }
+@keyframes bgMove { 0% { background-position: 0 0; } 50% { background-position: 100% 100%; } 100% { background-position: 0 0; } }
+.card-final h1 { font-size: 2.2rem; color: #fff; text-shadow: 0 0 15px #fff; }
+.card-text { color: #fff; font-size: 1.1rem; line-height: 1.8; margin: 20px 0; }
+.card-sig { font-size: 1.4rem; color: #ffdd99; font-weight: bold; margin-top: 20px; }
+.end-restart { background: rgba(255,255,255,0.9); color: #764ba2; font-weight: bold; border: none; padding: 14px 36px; border-radius: 50px; margin-top: 30px; cursor: pointer; transition: 0.3s; }
+.end-restart:hover { transform: scale(1.05); }
+
+canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+#fireCanvas { z-index: 6; }
+#heartCanvas { z-index: 7; }
+#starCanvas { z-index: 4; }
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+@keyframes shake {
+  0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}
+}
+</style>
+</head>
+<body>
+
+<!-- 页面0-4 保持不变 -->
+<div class="page page0 active" id="page0"><div class="card mystic-intro"><h1>📬 一封神秘来信</h1><p>你收到了一封没有署名的信笺<br>轻轻打开，会有意想不到的旅程</p><button class="glow-btn" data-next="page1">✉️ 打开信封 ✉️</button></div></div>
+<div class="page page1" id="page1"><div class="card quiz-card"><h2>🔮 第一关 · 心灵默契 🔮</h2><div class="question-text">“蜡烛点亮时，愿望悄悄许下<br>蛋糕的香甜，是这一天的专属味道<br>它藏在春天的第四个月亮里”</div><div class="quiz-options"><button class="quiz-btn" data-answer="wrong">🌸 樱花盛开时</button><button class="quiz-btn" data-answer="correct">🎂 春天的第四个夜晚</button><button class="quiz-btn" data-answer="wrong">🌙 满月之夜</button><button class="quiz-btn" data-answer="wrong">✨ 初雪那天</button></div><div class="hint-text">💡 一个属于你的专属日子，藏在诗里</div></div></div>
+<div class="page page2" id="page2"><div class="card star-collect"><h2>⭐ 收集星光 · 召唤祝福 ⭐</h2><p>点击星星，收集属于你的光芒</p><div class="star-grid" id="starGrid"><div class="star-item">⭐</div><div class="star-item">✨</div><div class="star-item">🌟</div><div class="star-item">💫</div></div><div class="collect-count">已收集: <span id="starCount">0</span> / 4</div><button class="collect-btn" id="collectNextBtn" disabled>🌟 继续旅程 🌟</button></div></div>
+<div class="page page3" id="page3"><div class="card memory-puzzle"><h2>📸 时光碎片 · 温柔瞬间</h2><p>那些值得珍藏的回忆，拼凑成最美的画面</p><div class="fragment-list"><div class="fragment">🌸</div><div class="fragment">🎐</div><div class="fragment">🌊</div><div class="fragment">☀️</div></div><p>每一个瞬间，都是独一无二的你</p><button class="glow-btn" data-next="page4">💫 继续探索 💫</button></div></div>
+<div class="page page4" id="page4"><div class="card bottle-card"><h2>🍾 许愿漂流瓶</h2><p>写下你的心愿，它会漂向星辰大海</p><div class="wish-input-area"><input type="text" id="wishInput" placeholder="写下你的愿望..." autocomplete="off"><button class="glow-btn" id="sendWishBtn" style="margin-top: 15px;">📨 投递心愿</button></div><div class="wish-display" id="wishDisplay">✨ 等待你的心愿 ✨</div><button class="collect-btn" id="wishNextBtn" disabled>🌊 继续漂流 🌊</button></div></div>
+
+<!-- 页面5：优化后的3D骰子 -->
+<div class="page page5" id="page5">
+  <div class="card wheel-card">
+    <h2>🎲 幸运骰子 · 投出祝福 🎲</h2>
+    <div class="dice-container" id="diceContainer">
+      <div class="dice" id="dice">
+        <div class="dice-face dice-face-1">⚀</div>
+        <div class="dice-face dice-face-2">⚁</div>
+        <div class="dice-face dice-face-3">⚂</div>
+        <div class="dice-face dice-face-4">⚃</div>
+        <div class="dice-face dice-face-5">⚄</div>
+        <div class="dice-face dice-face-6">⚅</div>
+      </div>
+    </div>
+    <div class="fortune-text" id="fortuneText">🎲 点击骰子，投出你的幸运数字 🎲</div>
+    <div class="roll-hint">✨ 点击骰子旋转，每个数字对应专属祝福 ✨</div>
+    <button class="collect-btn" id="wheelNextBtn" disabled>🎁 领取祝福 🎁</button>
+  </div>
+</div>
+
+<!-- 页面6-10 -->
+<div class="page page6" id="page6"><div class="card birthday-reveal"><h1>🎂 生日快乐 🎂</h1><div class="name-final">✨ 马 钰 涵 ✨</div><div class="gift-surprise"><div class="gift-box" id="giftBox"><div class="gift-emoji">🎁</div><div class="gift-text">点击打开</div></div><div class="magic-star" id="magicStar">⭐</div><div class="wish-crystal" id="wishCrystal">🔮</div></div><div id="surpriseMessage" class="surprise-message">✨ 点击礼物，收获专属惊喜 ✨</div><div class="bless-list"><p>✨ 愿你永远被爱，永远明媚，自在如风 ✨</p><p>🎈 岁岁常欢愉，年年皆胜意 🎈</p><p>💖 平安喜乐，万事顺遂，闪闪发光 💖</p></div><button class="glow-btn" id="nextToPage7Btn" style="margin-top: 22px;">✨ 前往星空终章 ✨</button></div></div>
+<div class="page page7" id="page7"><div class="card final-stars"><h2>🌌 星空祝福 · 永恒美好 🌌</h2><p>这场温柔的生日奇旅，已为你圆满完成</p><div class="music-note">🎵</div><div class="star-bless-box"><div class="final-bless">✨ 愿你眼里有光，心中有爱</div><div class="final-bless">✨ 愿你一路繁花，一生顺遂</div><div class="final-bless">✨ 愿你岁岁平安，年年欢喜</div><div class="final-bless">✨ 愿你永远做最闪亮的自己</div></div><p>所有星光与温柔，都将永远陪伴你 ✨</p><button class="next-new-btn" data-next="page8">继续探索更多惊喜</button><button class="restart-btn" data-next="page0">🔄 重新开始旅程</button></div></div>
+<div class="page page8" id="page8"><div class="card time-capsule"><h2>📦 时光胶囊 · 封存美好</h2><div class="capsule-icon">⏳</div><div class="capsule-box"><div class="capsule-text">今天的快乐与温暖，已被悄悄封存<br>未来的某一天打开，依旧是满心欢喜<br>愿时光善待你，愿美好永相随</div></div><p>每一岁，都有新的光亮</p><button class="glow-btn" data-next="page9">下一页 · 生日纪念册</button></div></div>
+<div class="page page9" id="page9"><div class="card album-card"><h2>📸 生日纪念册 · 珍藏此刻</h2><div class="album-grid"><div class="album-item">🎂</div><div class="album-item">🎉</div><div class="album-item">🎈</div><div class="album-item">✨</div><div class="album-item">💖</div><div class="album-item">🌟</div></div><p style="color:#f0e0c0; line-height:1.7;">这一刻的幸福与感动，永远珍藏在心底<br>愿每一年的今天，都充满温暖与惊喜</p><button class="glow-btn" data-next="page10">前往最终祝福贺卡</button></div></div>
+<div class="page page10" id="page10"><div class="card card-final"><h1>💌 专属生日祝福贺卡 💌</h1><div class="card-text">致最可爱的马钰涵：<br><br>生日快乐！愿你一生被温柔以待<br>所求皆如愿，所行化坦途<br>多喜乐，长安宁，岁岁常欢愉</div><div class="card-sig">✨ 永远爱你的人 ✨</div><button class="end-restart" data-next="page0">🔄 重新体验这份美好</button></div></div>
+
+<canvas id="fireCanvas"></canvas>
+<canvas id="heartCanvas"></canvas>
+<canvas id="starCanvas"></canvas>
+
+<script>
+  // 页面切换逻辑
+  const pageIds = ['page0','page1','page2','page3','page4','page5','page6','page7','page8','page9','page10'];
+  let currentIdx = 0;
+  
+  function switchToPage(targetId) {
+    const oldPage = document.getElementById(pageIds[currentIdx]);
+    const newPage = document.getElementById(targetId);
+    if (!oldPage || !newPage || oldPage === newPage) return;
+    oldPage.classList.remove('active');
+    oldPage.classList.add('exit');
+    newPage.classList.add('active');
+    newPage.classList.remove('exit');
+    setTimeout(() => oldPage.classList.remove('exit'), 800);
+    currentIdx = pageIds.indexOf(targetId);
+    if (targetId === 'page6' || targetId === 'page7') startAllEffects();
+  }
+  
+  function initPages() {
+    pageIds.forEach((id, idx) => { const page = document.getElementById(id); if (idx === 0) page.classList.add('active'); else { page.classList.remove('active'); page.classList.remove('exit'); } });
+    currentIdx = 0;
+  }
+  initPages();
+  
+  document.querySelectorAll('[data-next]').forEach(btn => { btn.addEventListener('click', () => switchToPage(btn.dataset.next)); });
+  function showMsg(msg, color) { const div = document.createElement('div'); div.textContent = msg; div.style.cssText = `position: fixed; bottom: 25%; left: 50%; transform: translateX(-50%); background: ${color || '#ffaa77'}; color: #2c1e3a; padding: 10px 24px; border-radius: 50px; font-weight: bold; z-index: 9999; font-size: 0.9rem; box-shadow: 0 5px 20px rgba(0,0,0,0.3); animation: fadeUp 0.5s ease forwards; pointer-events: none;`; document.body.appendChild(div); setTimeout(() => div.remove(), 1800); }
+  
+  // 猜谜
+  const quizBtns = document.querySelectorAll('.quiz-btn');
+  quizBtns.forEach(btn => { btn.addEventListener('click', () => { if (btn.getAttribute('data-answer') === 'correct') { switchToPage('page2'); showMsg('✨ 答对了！星光为你闪烁 ✨', '#ffaa77'); } else { showMsg('🌙 再想想看～那个特别的日子藏在诗句里', '#ffaa88'); btn.style.animation = 'shake 0.3s'; setTimeout(() => btn.style.animation = '', 300); } }); });
+  
+  // 收集星星
+  let starCollected = 0;
+  const starItems = document.querySelectorAll('#starGrid .star-item');
+  const starCountSpan = document.getElementById('starCount');
+  const collectNextBtn = document.getElementById('collectNextBtn');
+  function updateStarCollect() { starCountSpan.textContent = starCollected; collectNextBtn.disabled = starCollected < 4; collectNextBtn.style.opacity = starCollected >= 4 ? '1' : '0.5'; }
+  starItems.forEach(star => { star.addEventListener('click', () => { if (!star.classList.contains('collected')) { star.classList.add('collected'); starCollected++; updateStarCollect(); showMsg('✨ +1 星光 ✨', '#ffdd99'); } }); });
+  collectNextBtn.addEventListener('click', () => { if (starCollected >= 4) switchToPage('page3'); });
+  
+  // 许愿瓶
+  const wishInput = document.getElementById('wishInput'), sendWishBtn = document.getElementById('sendWishBtn'), wishDisplay = document.getElementById('wishDisplay'), wishNextBtn = document.getElementById('wishNextBtn');
+  let wishMade = false;
+  sendWishBtn.addEventListener('click', () => { const wish = wishInput.value.trim(); if (wish) { wishDisplay.innerHTML = `✨ "${wish}" ✨<br>愿你的心愿乘着星光抵达彼岸`; wishMade = true; wishNextBtn.disabled = false; wishNextBtn.style.opacity = '1'; showMsg('📨 心愿已投递！', '#88ccff'); } else showMsg('💫 写下你的心愿吧～', '#ffaa88'); });
+  wishNextBtn.addEventListener('click', () => { if (wishMade) switchToPage('page5'); });
+  
+  // ========== 优化后的骰子动画：6个面对应6种祝福 ==========
+  const dice = document.getElementById('dice');
+  const fortuneText = document.getElementById('fortuneText');
+  const wheelNextBtn = document.getElementById('wheelNextBtn');
+  let hasRolled = false;
+  let isRolling = false;
+  
+  // 六个数字对应的祝福语
+  const diceFortunes = {
+    1: { emoji: "⚀", text: "🎲 点数 1 · 崭新开始 🎲<br>愿你拥有全新的勇气，开启无限可能！" },
+    2: { emoji: "⚁", text: "🎲 点数 2 · 双倍好运 🎲<br>好事成双，快乐加倍，幸福翻倍！" },
+    3: { emoji: "⚂", text: "🎲 点数 3 · 三生有幸 🎲<br>遇见你，是三生有幸；愿你被世界温柔以待！" },
+    4: { emoji: "⚃", text: "🎲 点数 4 · 四季平安 🎲<br>春华秋实，夏蝉冬雪，岁岁皆平安！" },
+    5: { emoji: "⚄", text: "🎲 点数 5 · 五福临门 🎲<br>福气满满，好运常伴，所求皆如愿！" },
+    6: { emoji: "⚅", text: "🎲 点数 6 · 六六大顺 🎲<br>万事顺遂，心想事成，生日快乐！" }
+  };
+  
+  // 随机投掷骰子并设置旋转角度
+  function rollDice() {
+    if (isRolling) return;
+    isRolling = true;
+    
+    // 随机生成1-6的结果
+    const result = Math.floor(Math.random() * 6) + 1;
+    
+    // 随机旋转角度：让骰子有更丰富的旋转效果
+    const rotX = Math.floor(Math.random() * 360) + 720;
+    const rotY = Math.floor(Math.random() * 360) + 720;
+    const rotZ = Math.floor(Math.random() * 180);
+    
+    // 根据结果设置最终旋转角度（让对应的面朝上）
+    let finalRotX = 0, finalRotY = 0;
+    switch(result) {
+      case 1: finalRotX = 0; finalRotY = 0; break;
+      case 2: finalRotX = 0; finalRotY = 180; break;
+      case 3: finalRotX = 0; finalRotY = 90; break;
+      case 4: finalRotX = 0; finalRotY = -90; break;
+      case 5: finalRotX = -90; finalRotY = 0; break;
+      case 6: finalRotX = 90; finalRotY = 0; break;
+    }
+    
+    // 执行动画：先快速随机旋转，最后定格到结果面
+    dice.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`;
+    
+    setTimeout(() => {
+      dice.style.transform = `rotateX(${finalRotX}deg) rotateY(${finalRotY}deg) rotateZ(0deg)`;
+      
+      // 显示祝福
+      fortuneText.innerHTML = diceFortunes[result].text;
+      hasRolled = true;
+      wheelNextBtn.disabled = false;
+      wheelNextBtn.style.opacity = '1';
+      wheelNextBtn.style.cursor = 'pointer';
+      showMsg(`🎲 投出了 ${result} 点！${diceFortunes[result].text.split('<br>')[0]}`, '#ffaa77');
+      isRolling = false;
+    }, 600);
+  }
+  
+  // 点击骰子投掷
+  const diceContainer = document.getElementById('diceContainer');
+  diceContainer.addEventListener('click', rollDice);
+  
+  // 继续按钮
+  wheelNextBtn.addEventListener('click', () => { if (hasRolled) switchToPage('page6'); });
+  
+  // 礼物互动
+  const giftBox = document.getElementById('giftBox'), magicStar = document.getElementById('magicStar'), wishCrystal = document.getElementById('wishCrystal'), surpriseMessage = document.getElementById('surpriseMessage');
+  let giftsOpened = 0;
+  function checkAllGifts() { if (giftsOpened >= 3) { surpriseMessage.innerHTML = "🎉 三份祝福都已送达！愿这份心意伴你左右 🎉"; surpriseMessage.style.background = "rgba(255,215,0,0.6)"; } }
+  giftBox.addEventListener('click', () => { if (!giftBox.dataset.opened) { giftBox.dataset.opened = 'true'; giftsOpened++; giftBox.innerHTML = '<div class="gift-emoji">🎉</div><div class="gift-text">祝福已至</div>'; giftBox.style.background = "linear-gradient(135deg, #6b8cff, #9b59b6)"; surpriseMessage.innerHTML = "🎁 礼物盒打开了！愿你收到所有美好与惊喜！"; showMsg('🎁 收到一份温暖祝福！', '#ffaa77'); checkAllGifts(); } });
+  magicStar.addEventListener('click', () => { if (!magicStar.dataset.opened) { magicStar.dataset.opened = 'true'; giftsOpened++; magicStar.innerHTML = '🌟'; magicStar.style.filter = 'drop-shadow(0 0 25px gold)'; surpriseMessage.innerHTML = "⭐ 星星为你闪耀：愿你的梦想如星辰般璀璨！"; showMsg('⭐ 星星为你点亮！', '#ffdd88'); checkAllGifts(); } });
+  wishCrystal.addEventListener('click', () => { if (!wishCrystal.dataset.opened) { wishCrystal.dataset.opened = 'true'; giftsOpened++; wishCrystal.style.background = "radial-gradient(circle, #ffdde1, #ee9ca7)"; wishCrystal.innerHTML = '💎'; surpriseMessage.innerHTML = "🔮 水晶球低语：幸运将一直陪伴着你！"; showMsg('🔮 水晶球显灵：幸运降临！', '#ff99cc'); checkAllGifts(); } });
+  
+  const nextToPage7Btn = document.getElementById('nextToPage7Btn');
+  if (nextToPage7Btn) nextToPage7Btn.addEventListener('click', () => switchToPage('page7'));
+  
+  // 烟花特效
+  let effectsStarted = false, fireworkAnimationId = null, autoFireworkInterval = null, fireworkParticles = [], fireCanvas = null, fireCtx = null, canvasWidth = 0, canvasHeight = 0;
+  function createFirework(x, y, customCount = null) { const hue = Math.floor(Math.random() * 360); const particleCount = customCount || Math.floor(Math.random() * 40) + 45; for (let i = 0; i < particleCount; i++) { const angle = Math.random() * Math.PI * 2; const speed = Math.random() * 3.5 + 1.5; fireworkParticles.push({ x, y, vx: Math.cos(angle) * speed * (Math.random() * 0.8 + 0.6), vy: Math.sin(angle) * speed * (Math.random() * 0.8 + 0.6), life: 1, decay: 0.008 + Math.random() * 0.008, hue, size: Math.random() * 3 + 1.5, gravity: 0.08 }); } }
+  function updateFireworks() { if (!fireCtx) return; fireCtx.fillStyle = 'rgba(10, 8, 25, 0.3)'; fireCtx.fillRect(0, 0, canvasWidth, canvasHeight); for (let i = fireworkParticles.length - 1; i >= 0; i--) { const p = fireworkParticles[i]; p.vx *= 0.99; p.vy += p.gravity; p.x += p.vx; p.y += p.vy; p.life -= p.decay; if (p.life <= 0 || p.y > canvasHeight + 100 || p.x < -100 || p.x > canvasWidth + 100) { fireworkParticles.splice(i, 1); continue; } fireCtx.beginPath(); fireCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2); fireCtx.fillStyle = `hsla(${p.hue}, 100%, 65%, ${p.life * 0.9})`; fireCtx.fill(); } fireworkAnimationId = requestAnimationFrame(updateFireworks); }
+  function startFireworkLoop() { if (autoFireworkInterval) clearInterval(autoFireworkInterval); autoFireworkInterval = setInterval(() => { if (canvasWidth > 0 && canvasHeight > 0 && effectsStarted) createFirework(Math.random() * canvasWidth, Math.random() * (canvasHeight * 0.65) + 40); }, 1300); }
+  function burstWelcomeFireworks(count) { for (let i = 0; i < count; i++) { setTimeout(() => { if (canvasWidth > 0 && canvasHeight > 0 && effectsStarted) createFirework(Math.random() * canvasWidth, Math.random() * (canvasHeight * 0.7) + 30, 55); }, i * 70); } }
+  function startAllEffects() { if (effectsStarted) return; effectsStarted = true; fireCanvas = document.getElementById('fireCanvas'); fireCtx = fireCanvas.getContext('2d'); function resizeCanvas() { canvasWidth = window.innerWidth; canvasHeight = window.innerHeight; fireCanvas.width = canvasWidth; fireCanvas.height = canvasHeight; } resizeCanvas(); window.addEventListener('resize', resizeCanvas); updateFireworks(); startFireworkLoop(); setTimeout(() => { if (effectsStarted) { burstWelcomeFireworks(28); showMsg('🎆 漫天烟火为你绽放！生日快乐！ 🎆', '#ff8866'); } }, 500); }
+  
+  // 爱心和星星背景
+  (function initHeartAndStars() {
+    const heartCanvas = document.getElementById('heartCanvas'), heartCtx = heartCanvas.getContext('2d'), starCanvas = document.getElementById('starCanvas'), starCtx = starCanvas.getContext('2d');
+    let heartWidth = window.innerWidth, heartHeight = window.innerHeight, starWidth = window.innerWidth, starHeight = window.innerHeight;
+    function resizeAll() { heartWidth = window.innerWidth; heartHeight = window.innerHeight; starWidth = window.innerWidth; starHeight = window.innerHeight; heartCanvas.width = heartWidth; heartCanvas.height = heartHeight; starCanvas.width = starWidth; starCanvas.height = starHeight; }
+    resizeAll(); window.addEventListener('resize', resizeAll);
+    let hearts = []; setInterval(() => { if (hearts.length < 45 && heartWidth > 0) hearts.push({ x: Math.random() * heartWidth, y: heartHeight + 20, size: Math.random() * 18 + 14, speed: Math.random() * 1.2 + 0.7, opacity: 0.7 + Math.random() * 0.3 }); }, 400);
+    function drawHearts() { heartCtx.clearRect(0, 0, heartWidth, heartHeight); for (let i = hearts.length - 1; i >= 0; i--) { const h = hearts[i]; heartCtx.font = `${h.size}px "Segoe UI Emoji"`; heartCtx.fillStyle = `rgba(255, 100, 150, ${h.opacity * 0.8})`; heartCtx.fillText("❤️", h.x, h.y); h.y -= h.speed; if (h.y + h.size < -50) hearts.splice(i, 1); } requestAnimationFrame(drawHearts); } drawHearts();
+    let stars = []; function initStars() { stars = []; for (let i = 0; i < 160; i++) stars.push({ x: Math.random() * starWidth, y: Math.random() * starHeight, r: Math.random() * 2.2 + 0.6, alpha: Math.random() * 0.6 + 0.2, dx: (Math.random() - 0.5) * 0.08, dy: (Math.random() - 0.5) * 0.06 }); } initStars();
+    function drawStars() { starCtx.fillStyle = 'rgba(8, 6, 22, 0.2)'; starCtx.fillRect(0, 0, starWidth, starHeight); for (let s of stars) { starCtx.beginPath(); starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); const twinkle = Math.sin(Date.now() * 0.0015 + s.x * 0.01) * 0.25; starCtx.fillStyle = `rgba(255, 245, 200, ${Math.min(0.85, Math.max(0.2, s.alpha + twinkle))})`; starCtx.fill(); s.x += s.dx; s.y += s.dy; if (s.x < -20) s.x = starWidth + 20; if (s.x > starWidth + 20) s.x = -20; if (s.y < -20) s.y = starHeight + 20; if (s.y > starHeight + 20) s.y = -20; } requestAnimationFrame(drawStars); } drawStars();
+    window.addEventListener('resize', () => { starWidth = window.innerWidth; starHeight = window.innerHeight; heartWidth = window.innerWidth; heartHeight = window.innerHeight; starCanvas.width = starWidth; starCanvas.height = starHeight; heartCanvas.width = heartWidth; heartCanvas.height = heartHeight; initStars(); });
+  })();
+  
+  const effectObserver = new MutationObserver(() => { const activePage = document.querySelector('.page.active'); if (activePage && (activePage.id === 'page6' || activePage.id === 'page7') && !effectsStarted) startAllEffects(); });
+  effectObserver.observe(document.body, { attributes: true, subtree: false, attributeFilter: ['class'] });
+</script>
+</body>
+</html>
